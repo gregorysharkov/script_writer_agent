@@ -47,7 +47,7 @@ Write 5 or more positions that some experts disagree with.
 - **We do not:** hype, lists of definitions, "in today's fast-moving world",
   summaries of documentation.
 - **Voice samples:** TODO: paste 2 or 3 paragraphs from your best videos or
-  posts. The generic detector compares drafts with these samples.
+  posts. The generic detector compares scripts with these samples.
 
 ## Topics we do not cover
 

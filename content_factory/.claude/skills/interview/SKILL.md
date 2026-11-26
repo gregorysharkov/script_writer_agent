@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Interviews the creator to collect stories, numbers and opinions that are not on the internet, and writes the episode brief. Use at stage 2 of an episode, or when critics report that a draft is generic.
+description: How the executive producer interviews the creator to get stories, numbers and opinions that are not on the internet, and records them in creator/knowledge.md. Use when a node needs material from the creator, at the start of an episode, or when the editor reports that the root cause is missing material.
 argument-hint: "[episode-slug]"
 ---
 
@@ -8,39 +8,38 @@ argument-hint: "[episode-slug]"
 
 Episode: $ARGUMENTS
 
-The interview is the source of uniqueness of the script. A weak interview gives
-a generic script, and no number of critique rounds can repair it. Run this
-procedure in the main session. Subagents cannot ask the creator questions.
+Only the executive producer uses this skill, in the main session. Other nodes
+send their questions to the producer.
+
+The interview is the source of uniqueness. If it is weak, the script is
+generic, and no quantity of rewriting repairs that.
 
 ## Before you ask
 
-Read, in the episode folder:
+1. Read `creator/knowledge.md`. Do not ask a question that has an answer there.
+2. Collect the open questions: from `questions.md`, from the challenge reports
+   in `challenges/` ("Questions for the creator"), from `research.md`
+   ("Questions for the producer"), and from the last verdict of the editor if
+   its root cause is "material".
+3. Remove the questions that you can decide yourself. They are product
+   decisions, not questions for the creator.
 
-- the latest `challenge_v<N>.md` ("Questions for the creator" and the selected angle),
-- `interview.md` and `brief.md`, if they exist (do not ask the same question again),
-- the latest review of `critic-generic-detector`, if one exists ("Interview
-  material that is not used", and findings that ask for missing material).
-
-Read also `charter.md` ("Opinions", "Creator background").
-
-Tell the creator one time: "This repository is public. Give no employer,
-client or colleague names, and no internal numbers that can be identified. I
-will record your answers word for word."
+Tell the creator one time in each session: "This repository is public. Give no
+employer, client or colleague names, and no internal numbers that can be
+identified. I record your answers word for word."
 
 ## How to ask
 
-1. Ask in batches of a maximum of 4 questions.
-2. **Decisions** (angle, viewer level, length, which claim to defend): use a
-   multiple-choice question.
-3. **Stories and opinions:** ask open questions in plain text. Tell the creator
+1. A maximum of 4 questions at one time.
+2. **Decisions** (which topic, which main claim): a multiple-choice question.
+3. **Stories and opinions:** open questions in plain text. Tell the creator
    that short, rough answers are sufficient, and that dictated text is good.
-4. Start with the questions from the challenger. Then ask the questions that
-   are necessary to complete the brief.
+4. Tell him which node needs the answer and why, in one sentence.
 
 ## The follow-up rule
 
-A general answer is not sufficient. For each story or opinion, ask one or more
-follow-up questions until the answer has a minimum of two of these:
+A general answer is not sufficient. For each story or opinion, ask follow-up
+questions until the answer has a minimum of two of these:
 
 | Detail | Example question |
 |---|---|
@@ -48,62 +47,42 @@ follow-up questions until the answer has a minimum of two of these:
 | A moment | "What was the first sign that something was wrong?" |
 | A consequence | "What happened after that? Who was affected?" |
 | A decision | "What did you do? What do you do differently now?" |
-| A disagreement | "Who does not agree with you about this? What is their best argument?" |
+| A disagreement | "Who does not agree with you? What is their best argument?" |
 
-If the creator says "I have no example for this", record it. Do not push.
-A missing example is useful data: the script must not include that part.
+If the creator says "I have no example for this", record that as an entry.
+Do not push. A missing example is useful data: the script must not have that part.
 
-Do not suggest answers. Do not say "for example, did you see X?". Suggested
-answers become invented stories.
+Do not suggest answers. Do not say "for example, did you see X?". A suggested
+answer becomes an invented story.
 
-## What to write
+## How to record
 
-**`interview.md`:** add to the file, do not replace it.
+Add each answer to `creator/knowledge.md` as a new entry. Do not change or
+delete earlier entries. If the creator corrects an earlier answer, add a new
+entry that refers to the old one.
 
 ```markdown
-## Session <date>
-
-**Q:** <question>
+### K-<n> | <date> | <episode-slug> | <topic tags>
+**Q:** <the question>
 **A:** <the answer, word for word>
 ```
 
-**`brief.md`:** write or update.
+If an answer contains a confidential detail, record an anonymous version and
+tell the creator what you changed.
 
-```markdown
-# Brief: <slug>
+Then answer the nodes that asked, with the `[K-<n>]` references, and update
+`questions.md`.
 
-## Viewer
-<who, and their level>
+## The main claim
 
-## The viewer problem
-<in the words of the viewer, if a quote exists>
+Before the copywriter starts, the creator must confirm the main claim in
+`intent.md`. Show him the one sentence and ask: "Do you believe this? Will you
+defend it in the comments?" If he hesitates, the claim is wrong. Find the
+claim that he does believe.
 
-## Main claim
-<one sentence that a competent person can disagree with>
+## When the interview is sufficient
 
-## Promise
-<what the viewer can do after the video>
-
-## The creator's material
-| Item from interview.md | Function in the script (hook / proof / counter-example / lesson) |
-
-## Claims that need evidence
-- <for the researcher>
-
-## Out of scope
-- ...
-
-## Open questions
-- <each item that is necessary for the script and has no answer>
-```
-
-## Exit condition
-
-The interview is complete when all of these are true:
-
-1. "Open questions" in `brief.md` is empty.
-2. "The creator's material" has a minimum of 3 items, and one of them can be the hook.
-3. The creator confirms the "Main claim" sentence. Show it and ask.
-
-If the creator stops before that, record what is missing in the decision log in
-`state.md` and tell the creator that the script will be weaker in those parts.
+You decide. A usual sign: the material has a minimum of 3 entries with real
+detail for this episode, and one of them can be the hook. If the creator stops
+before that, record in `state.md` what is missing, and tell him which parts of
+the script will be weaker.

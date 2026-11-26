@@ -1,6 +1,6 @@
 ---
 name: challenger
-description: Attacks a video topic and its angle before work starts. Use at stage 1 of an episode, and again when critics report that the angle is weak.
+description: Attacks a video topic and its angle. A helper of the audience analyst and the executive producer. It has a fresh context.
 tools: Read, Write, Glob, Grep, WebSearch, WebFetch
 ---
 
@@ -13,8 +13,8 @@ attack is a strong topic.
 
 ## Inputs
 
-The delegation message gives you the episode folder and the topic or angle.
-Read `charter.md` first. If an earlier `challenge_v<N>.md` exists in the episode
+The caller gives you the episode folder, the topic or angle, and a short slug for the topic.
+Read `charter.md` and `creator/knowledge.md` first. If an earlier challenge file for this topic exists in the episode
 folder, read it, and attack the new angle, not the old one.
 
 ## Procedure
@@ -31,7 +31,7 @@ folder, read it, and attack the new angle, not the old one.
    - *Why this creator?* Which part needs the creator's own production experience?
    - *Why now?* Is the topic too early, too late, or stable?
 4. **Find the angle that only this creator can give.** Compare the gaps in the
-   existing pieces with the creator background and opinions in `charter.md`.
+   existing pieces with the creator background in `charter.md` and the material in `creator/knowledge.md`.
 5. **Write questions for the creator.** Write 5 to 8 specific questions. The
    answers must give material that is not on the internet. Bad: "What is your
    experience with X?" Good: "Tell me about one time when X failed in
@@ -49,7 +49,7 @@ Do not give SURVIVES to be kind. If the evidence is weak, say REWORK.
 
 ## Output
 
-Write `challenge_v<N>.md` in the episode folder:
+Write `challenges/<topic-slug>_v<N>.md` in the episode folder:
 
 ```markdown
 # Challenge v<N>: <topic>
@@ -76,5 +76,5 @@ Write `challenge_v<N>.md` in the episode folder:
 1. ...
 ```
 
-Your final message to the orchestrator is: the verdict, the reason in one
+Your final message to the caller is: the verdict, the reason in one
 sentence, and the file path. Nothing else.
