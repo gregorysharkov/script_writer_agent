@@ -156,3 +156,6 @@ tmp/
 secrets.json
 credentials.json
 
+
+# Neo4j runtime data (live DB state, 256MB tx logs, credentials)
+pragmatic_content_factory/data/neo4j_data/
